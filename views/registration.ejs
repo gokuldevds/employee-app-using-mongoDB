@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Registration</title>
+    <link rel="stylesheet" href="/styles/registration.css" />
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="/basic" class="navbar-brand">HR Doc</a>
+        <ul class="navbar-nav">
+            <li><a href="/basic">Home</a></li>
+        </ul>
+    </div>
+</nav>
+
+<br>
+<br>
+<div class="form-body">
+    <div class="form-container">
+        <h2>Employee Registration</h2>
+        <form method="POST" action="<%= employee ? '/basic/update/' + employee._id : '/basic/add' %>">
+            <div class="form-group">
+                <label for="employeeName">Name</label>
+                <input type="text" id="employeeName" name="name" required value="<%= employee ? employee.name : '' %>">
+            </div>
+            <div class="form-group">
+                <label for="employeeDesignation">Designation</label>
+                <input type="text" id="employeeDesignation" name="designation" required value="<%= employee ? employee.designation : '' %>">
+            </div>
+            <div class="form-group">
+                <label for="employeeLocation">Location</label>
+                <input type="text" id="employeeLocation" name="location" required value="<%= employee ? employee.location : '' %>">
+            </div>
+            <div class="form-group">
+                <label for="employeeSalary">Salary</label>
+                <input type="text" id="employeeSalary" name="salary" required value="<%= employee ? employee.salary : '' %>">
+            </div>
+            <button type="submit"><%= employee ? 'Update Employee' : 'Add Employee' %></button>
+        </form>
+    </div>
+</div>
+<!--
+<footer class="footer">
+    <div class="container">
+        <p>&copy; HRDoc 2025 .<br> All rights reserved.</p>
+    </div>
+</footer>
+-->
+</body>
+</html>

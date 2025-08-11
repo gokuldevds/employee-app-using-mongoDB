@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HR Doc</title>
+    <link rel="stylesheet" href="/styles/index.css" />
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="/basic" class="navbar-brand">HR Doc</a>
+        <ul class="navbar-nav">
+            <li><a href="/basic">Home</a></li>
+        </ul>
+    </div>
+</nav>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<div class="main" style="background-color: #2222223e; padding: 10px;">
+
+
+    <div class="center-container">
+        <div>
+            <button class="addbutton">
+                <a href="/basic/form">Click Here for New Registration</a>
+            </button>
+        </div>
+        <br>
+        <div id="listhead">
+            <h3>Employee Details</h3>
+        </div>
+    </div>
+
+    <div class="cards">
+        <% for(let i=0; i<data.length; i++){ %>
+        <div class="col">
+            <div class="cardcontainer">
+                <div class="card-body">
+                    <h5 class="card-title">Name : <%= data[i].name %></h5>
+                    <p class="card-text">Designation: <%= data[i].designation %></p>
+                    <p class="card-text">Location: <%= data[i].location %></p>
+                    <p class="card-text">Salary: <%= data[i].salary %> Rs.</p>
+                    <form method="POST" action="/basic/delete/<%= data[i]._id %>" style="display:inline;">
+                        <button type="submit" class="funbutton">Remove</button>
+                    </form>
+                    <form method="GET" action="/basic/edit/<%= data[i]._id %>" style="display:inline;">
+                        <button type="submit" class="funbutton">Edit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    </div>
+</div>
+<footer class="footer">
+    <div class="container">
+        <p>&copy; HRDoc 2025 .<br> All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
